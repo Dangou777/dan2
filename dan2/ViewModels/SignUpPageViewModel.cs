@@ -8,20 +8,21 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using dan2.Helpers;
 using dan2.Service;
-
+using CommunityToolkit;
+using CommunityToolkit.Mvvm.ComponentModel;
+using dan2.Views;
 namespace dan2.ViewModels
 {
     internal class SignUpPageViewModel : ViewModelBase
     {
+        INavigation _navigation;
         private string? _firstName;
         private string? _lastName;
-        private string? _email;
-        private string? _password;
+        private string? _useremail;
+        private string? _userpassword;
         private string? _mobile;
-        private bool _entryAsPassword;
+        private bool _entryAsPassword; 
         private string? _passwordIconCode;
-
-
         public string FirstName
         {
             get => _firstName;
@@ -48,24 +49,24 @@ namespace dan2.ViewModels
         }
         public string UserEmail
         {
-            get => _email;
+            get => _useremail;
             set
             {
-                if (_email != value)
+                if (_useremail != value)
                 {
-                    _email = value;
+                    _useremail = value;
                     OnPropertyChanged();
                 }
             }
         }
         public string UserPassword
         {
-            get => _password;
+            get => _userpassword;
             set
             {
-                if (_password != value)
+                if (_userpassword != value)
                 {
-                    _password = value;
+                    _userpassword = value;
                     OnPropertyChanged();
                 }
             }
@@ -106,6 +107,7 @@ namespace dan2.ViewModels
                 }
             }
         }
+        public ICommand GoToSignInCommand { get; }
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignupCommand { get; }
         private void TogglePasswordButton()
@@ -115,6 +117,10 @@ namespace dan2.ViewModels
             else
                 PasswordIconCode = FontHelper.OPEN_EYE_ICON;
             EntryAsPassword = !EntryAsPassword;
+        }
+        private async void GoToSignIn()
+        {
+            await _navigation.PushAsync(new SignInPage());
         }
         private async void SignUp()
         {
@@ -135,13 +141,16 @@ namespace dan2.ViewModels
             Mobile.Length == 10;
             return fnameOK && lnameOK && emailOK && passOK && mobileOK;
         }
-        public SignUpPageViewModel()
+        public SignUpPageViewModel(INavigation navigation)
         {
             EntryAsPassword = true;
             PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
             ShowPasswordCommand = new Command(TogglePasswordButton);
             SignupCommand = new Command(SignUp, Validate);
+            GoToSignInCommand = new Command(GoToSignIn);
+            _navigation = navigation;
+
         }
 
-    }
+}
 }

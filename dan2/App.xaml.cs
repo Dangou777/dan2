@@ -11,7 +11,8 @@ namespace dan2
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new SignUpPage());
+            var navPage = new NavigationPage(new SignInPage()); 
+            return new Window(navPage);
             //return new Window(new SignInPage2());
         }
     }

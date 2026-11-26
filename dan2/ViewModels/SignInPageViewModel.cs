@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using dan2.Service;
 using dan2.Helpers;
 using System.Windows.Input;
+using dan2.Views;
 
 namespace dan2.ViewModels
 {
@@ -21,9 +22,10 @@ namespace dan2.ViewModels
         private string _loginMessage;
         private bool _signInMessageVisible;
         private string _signInMessageColor;
-
-        public ICommand SignInCommand { get; } 
-       public ICommand ShowPasswordCommand { get; }
+        INavigation _navigation;
+        public ICommand GoToSignUpCommand { get; }
+        public ICommand SignInCommand { get; }
+        public ICommand ShowPasswordCommand { get; }
         public string TogglePasswordButtonText
         {
             get => _togglePasswordButtonText;
@@ -134,18 +136,22 @@ namespace dan2.ViewModels
 
             }
         }
-
-        public SignInPageViewModel()
+        private async void GoToSignUp()
         {
-            ShowPasswordCommand = new Command(() =>
-            {
-                if (EntryAsPassword)
-                    TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON;
-                else
-                    TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
-                EntryAsPassword = !EntryAsPassword;
-            });
-
+            await _navigation.PushAsync(new SignUpPage());
+        }
+        private void TogglePasswordButton()
+        {
+            if (EntryAsPassword)
+                TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON;
+            else
+                TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
+            EntryAsPassword = !EntryAsPassword;
+        }
+        public SignInPageViewModel(INavigation navigation)
+        {
+            ShowPasswordCommand = new Command(TogglePasswordButton);
+            GoToSignUpCommand = new Command(GoToSignUp);
             SignInCommand = new Command(OnSignInButtonClicked, canSignIn);
             TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON;
             EntryAsPassword = true;
@@ -156,7 +162,9 @@ namespace dan2.ViewModels
                 UserName = "admin@mail.com";
                 UserPassword = "admin";
             }
+
+            _navigation = navigation;
         }
     }
-    
 }
+

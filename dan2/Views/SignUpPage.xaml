@@ -100,13 +100,12 @@
                         Padding="0"
                         BackgroundColor="Transparent"
                         Command="{Binding ShowPasswordCommand}"
-                        FontFamily="MaterialSymbolsFont"
+                        FontFamily="MaterialIcons"
                         FontSize="24"
                         HorizontalOptions="End"
                         Text="{Binding PasswordIconCode}"
                         TextColor="White"
                         VerticalOptions="Center" />
-
                 </Grid>
             </Border>
             <Border
@@ -129,19 +128,23 @@
                 HeightRequest="70"
                 Text="Sign Up"
                 TextColor="White" />
+            <HorizontalStackLayout
+                HorizontalOptions="Center">
+                <Label
+                    VerticalOptions="Center"
+                    Margin="14,0,0,0"
+                    FontSize="16"
+                    Text="Already have an account?"
+                    TextColor="White"
+                    VerticalTextAlignment="Start" />
+                <Button
+                    BackgroundColor="Transparent"
+                    FontSize="16"
+                    Text="SignIn"
+                    TextColor="BlueViolet" 
+                    Command="{Binding GoToSignInCommand}"/>
+            </HorizontalStackLayout>
         </VerticalStackLayout>
-        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-            <Label
-                Margin="14,0,0,0"
-                FontSize="16"
-                Text="Already have an account?"
-                TextColor="White"
-                VerticalTextAlignment="Center" />
-            <Button
-                BackgroundColor="Transparent"
-                FontSize="16"
-                Text="SignIn"
-                TextColor="BlueViolet" />
-        </HorizontalStackLayout>
+
     </Grid>
 </ContentPage>

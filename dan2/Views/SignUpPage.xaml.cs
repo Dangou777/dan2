@@ -10,8 +10,8 @@ public partial class SignUpPage : ContentPage
 {
     public SignUpPage()
     {
-        InitialzeComponent();
-        BindingContext = new SignUpPageViewModel();
+        InitializeComponent();
+        BindingContext = new SignUpPageViewModel(this.Navigation);
     }
 
 }
