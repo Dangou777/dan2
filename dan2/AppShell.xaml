@@ -6,9 +6,28 @@
     xmlns:local="clr-namespace:dan2"
     Title="dan2">
 
-    <ShellContent
+    <!--<ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="MainPage" />-->
+    <FlyoutItem Title="Home" Icon="home.png">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
 
+    </FlyoutItem>
+    <FlyoutItem Title="First Page" Icon="user.png">
+        <ShellContent
+            Title="First Page"
+            ContentTemplate="{DataTemplate local:FirstPage}"
+            Route="FirstPage" />
+
+    </FlyoutItem>
+    <FlyoutItem Title="Second Page" Icon="settings.png">
+        <ShellContent
+            Title="Second Page"
+            ContentTemplate="{DataTemplate local:SecondPage}"
+            Route="SecondPage" />
+    </FlyoutItem>
 </Shell>

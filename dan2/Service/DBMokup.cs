@@ -17,6 +17,10 @@ namespace dan2.Service
                 _users.Add(new AppUser { UserEmail = "user1@mail.com", UserPassword = "pass1" });
                 _users.Add(new AppUser { UserEmail = "user2@mail.com", UserPassword = "pass2" });
             }
+        public AppUser GetUserByEmail(string uEmail)
+            {
+             return _users.Find(u=> u.UserEmail == uEmail) ?? null;
+            }
             public bool IsExist(string uEmail, string uPass)
             {
                 return _users.Any(u => u.UserEmail == uEmail && u.UserPassword == uPass);

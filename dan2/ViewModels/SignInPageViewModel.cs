@@ -124,6 +124,7 @@ namespace dan2.ViewModels
         {
             if (_dbMokup!.IsExist(UserName, UserPassword))
             {
+                CurrentUser = _dbMokup.GetUserByEmail;
                 SignInMessageVisible = true;
                 SignInMessageColor = "green";
                 LoginMessage = AppMessages.loginMessage;
